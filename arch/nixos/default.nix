@@ -9,6 +9,9 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowBroken = false;
+    permittedInsecurePackages = [
+      "cloud-hypervisor-53.1"
+    ];
     # allowUnsupportedSystem = true;
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
