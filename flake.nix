@@ -44,18 +44,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs =
-    inputs@{
-      nixpkgs,
-      nix-darwin,
-      home-manager,
-      nixpkgs-unstable,
-      niri-flake,
-      handy,
-    ...
-    }:
-
+  outputs = inputs:
     let
+      inherit (inputs)
+        nixpkgs
+        nix-darwin
+        home-manager
+        nixpkgs-unstable
+        ;
+
       system = "x86_64-linux";
       overlay-unstable = final: prev: {
         unstable = import nixpkgs-unstable {
@@ -63,36 +60,49 @@
           config.allowUnfree = true;
         };
       };
+
+      mkNixos = hostModule: nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs; };
+        modules = [
+          hostModule
+          { nixpkgs.overlays = [ overlay-unstable ]; }
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useUserPackages = true;
+              useGlobalPkgs = true;
+              extraSpecialArgs = { inherit inputs; };
+            };
+          }
+        ];
+      };
+
+      mkDarwin = hostModule: nix-darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        specialArgs = { inherit inputs; };
+        modules = [
+          hostModule
+          home-manager.darwinModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+            };
+          }
+        ];
+      };
     in
     {
       nixosConfigurations = {
-        NixosNiri = import ./host/victus/nixos-niri.nix {
-          inherit
-            inputs
-            nixpkgs
-            system
-            home-manager
-            overlay-unstable
-            niri-flake
-            handy
-            ;
-        };
-        WSL = import ./host/any-windows/default.nix {
-          inherit
-            inputs
-            nixpkgs
-            system
-            home-manager
-            overlay-unstable
-            ;
-        };
+        NixosNiri = mkNixos ./host/victus/nixos-niri.nix;
+        WSL = mkNixos ./host/any-windows/default.nix;
       };
 
       # Configurations for darwin (MacOS) Nix package manager.
       darwinConfigurations = {
-        Davids-MacBook-Pro = import ./host/any-silicon/default.nix {
-          inherit inputs nix-darwin home-manager;
-        };
+        Davids-MacBook-Pro = mkDarwin ./host/any-silicon/default.nix;
       };
 
       # Standalone home-manager configuration entry point.
@@ -102,17 +112,13 @@
           pkgs = import nixpkgs {
             system = system;
             overlays = [
-              (final: prev: {
-                unstable = import nixpkgs-unstable {
-                  system = system;
-                  config.allowUnfree = true;
-                };
-              })
+              overlay-unstable
+              inputs.niri-flake.overlays.niri
             ];
             config.allowUnfree = true;
           };
           modules = [ (import ./arch/nixos/home/desktop-niri/default.nix) ];
-          extraSpecialArgs = { inherit inputs niri-flake; };
+          extraSpecialArgs = { inherit inputs; };
         };
       };
     };

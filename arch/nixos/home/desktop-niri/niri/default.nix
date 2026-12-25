@@ -1,8 +1,8 @@
-{ niri-flake, pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     # Import the Niri Home Manager module from flake
-    niri-flake.homeModules.niri
+    inputs.niri-flake.homeModules.niri
   ];
 
   # Niri in home manager from flake

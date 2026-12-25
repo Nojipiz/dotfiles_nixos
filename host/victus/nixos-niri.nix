@@ -1,22 +1,6 @@
+{ inputs, ... }:
 {
-  inputs,
-  nixpkgs,
-  system,
-  home-manager,
-  overlay-unstable,
-  niri-flake,
-  ...
-}:
-nixpkgs.lib.nixosSystem {
-  inherit system;
-  specialArgs = { inherit inputs; };
-  modules = [
-    {
-      nixpkgs.overlays = [
-        overlay-unstable
-        niri-flake.overlays.niri
-      ];
-    }
+  imports = [
     ./hardware
     ./hardware/nvidia.nix
     ./networking
@@ -37,16 +21,9 @@ nixpkgs.lib.nixosSystem {
     ../../arch/nixos
     ../../arch/nixos/modules/controllers
     ../../arch/nixos/modules/wayland_niri
-
-    home-manager.nixosModules.home-manager
-    {
-      environment.systemPackages = [ home-manager ];
-      home-manager = {
-        useUserPackages = true;
-        useGlobalPkgs = true;
-        users.nojipiz = import ../../arch/nixos/home/desktop-niri/default.nix;
-        extraSpecialArgs = { inherit niri-flake inputs; inherit (inputs) handy; };
-      };
-    }
   ];
+
+  nixpkgs.overlays = [ inputs.niri-flake.overlays.niri ];
+
+  home-manager.users.nojipiz = import ../../arch/nixos/home/desktop-niri/default.nix;
 }
