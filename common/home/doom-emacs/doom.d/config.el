@@ -49,6 +49,12 @@
 (map! :n "M-l" #'+workspace/switch-right)
 (map! :n "M-q" #'+workspace/kill)
 
+;; Tabs
+(map! :n "H" #'centaur-tabs-backward
+      :n "S-h" #'centaur-tabs-backward
+      :n "L" #'centaur-tabs-forward
+      :n "S-l" #'centaur-tabs-forward)
+
 ;; Terminal
 (setq vterm-shell (or (executable-find "fish") shell-file-name))
 (map! :n "C-t" #'+vterm/toggle)
