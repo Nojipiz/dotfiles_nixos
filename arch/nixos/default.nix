@@ -15,6 +15,7 @@
     # allowUnsupportedSystem = true;
   };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  services.locate.enable = true;
 
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave

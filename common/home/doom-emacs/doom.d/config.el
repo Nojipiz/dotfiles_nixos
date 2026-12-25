@@ -39,6 +39,24 @@
 (map! "C-j" #'evil-window-down)
 (map! "C-k" #'evil-window-up)
 
+;; Git
+(defun +lazygit ()
+  "Open lazygit in a vterm buffer at the current project root."
+  (interactive)
+  (require 'vterm)
+  (let* ((lazygit (or (executable-find "lazygit")
+                      (user-error "lazygit executable not found")))
+         (default-directory (or (doom-project-root) default-directory))
+         (vterm-shell (shell-quote-argument lazygit))
+         (buffer-name (format "*lazygit: %s*" (abbreviate-file-name default-directory))))
+    (if-let* ((buffer (get-buffer buffer-name)))
+        (pop-to-buffer-same-window buffer)
+      (vterm buffer-name))))
+
+(map! :leader
+      :desc "Open lazygit"
+      "g g" #'+lazygit)
+
 ;; Buffer Manipulation
 (map! :leader
       :desc "Save File"
