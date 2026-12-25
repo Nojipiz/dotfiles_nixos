@@ -95,12 +95,41 @@
       "g g" #'+lazygit)
 
 ;; Buffer Manipulation
+(defun +close-buffer-window-local ()
+  "Close the current buffer in the selected window only.
+If another window still displays it, switch this window to another
+buffer instead of killing the shared buffer."
+  (interactive)
+  (let* ((buffer (current-buffer))
+         (other-windows (delq (selected-window)
+                              (get-buffer-window-list buffer nil t))))
+    (if other-windows
+        (let* ((next (seq-filter (lambda (b)
+                                   (and (buffer-live-p b) (not (eq b buffer))))
+                                 (window-next-buffers)))
+               (prev (seq-filter (lambda (b)
+                                   (and (buffer-live-p b) (not (eq b buffer))))
+                                 (mapcar #'car (window-prev-buffers))))
+               (fallback (or (car next)
+                             (car prev)
+                             (other-buffer buffer t))))
+          (if fallback
+              (progn
+                (switch-to-buffer fallback)
+                (set-window-prev-buffers nil
+                                         (assq-delete-all buffer (window-prev-buffers)))
+                (set-window-next-buffers nil
+                                         (delq buffer (window-next-buffers)))
+                (force-mode-line-update))
+            (delete-window)))
+      (kill-buffer buffer))))
+
 (map! :leader
       :desc "Save File"
       "w" #'save-buffer)
 (map! :leader
       :desc "Close Buffer"
-      "c" #'evil-delete-buffer)
+      "c" #'+close-buffer-window-local)
 (defun +close-window-only ()
   "Close the current window without deleting its workspace."
   (interactive)
