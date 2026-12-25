@@ -36,8 +36,8 @@
 ;; Window Movement
 (map! "C-h" #'evil-window-left)
 (map! "C-l" #'evil-window-right)
-(map! "C-j" #'evil-window-bottom)
-(map! "C-k" #'evil-window-top)
+(map! "C-j" #'evil-window-down)
+(map! "C-k" #'evil-window-up)
 
 ;; Buffer Manipulation
 (map! :leader
