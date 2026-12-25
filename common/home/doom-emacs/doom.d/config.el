@@ -15,6 +15,7 @@
 ;;
 (setq doom-font (font-spec :family "Fira Code" :size 17 :weight 'semi-light))
 (setq doom-theme 'doom-one)
+(setq doom-modeline-workspace-name t)
 
 ;; Making Doing Emacs Faster
 (setq display-line-numbers-type 'relative)
@@ -44,6 +45,9 @@
 
 ;; Workspaces
 (map! :n "M-n" #'+workspace/new)
+(map! :n "M-h" #'+workspace/switch-left)
+(map! :n "M-l" #'+workspace/switch-right)
+(map! :n "M-q" #'+workspace/kill)
 
 ;; Terminal
 (setq vterm-shell (or (executable-find "fish") shell-file-name))
@@ -79,9 +83,14 @@
 (map! :leader
       :desc "Close Buffer"
       "c" #'evil-delete-buffer)
+(defun +close-window-only ()
+  "Close the current window without deleting its workspace."
+  (interactive)
+  (evil-window-delete))
+
 (map! :leader
       :desc "Close Window"
-      "q" #'evil-window-delete)
+      "q" #'+close-window-only)
 
 ;; LSP
 (map! :leader
