@@ -17,7 +17,10 @@
 (setq doom-theme 'doom-one)
 
 ;; Making Doing Emacs Faster
-(setq display-line-numbers-type nil)
+(setq display-line-numbers-type 'relative)
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+(add-hook 'text-mode-hook #'display-line-numbers-mode)
+(add-hook 'conf-mode-hook #'display-line-numbers-mode)
 (setq gc-cons-threshold 800000000)
 (setq read-process-output-max (* 4096 1024))
 (setq company-minimum-prefix-length 1
@@ -38,6 +41,14 @@
 (map! "C-l" #'evil-window-right)
 (map! "C-j" #'evil-window-down)
 (map! "C-k" #'evil-window-up)
+
+;; Terminal
+(setq vterm-shell (or (executable-find "fish") shell-file-name))
+(map! :leader
+      :desc "Toggle Terminal"
+      "o t" #'+vterm/toggle
+      :desc "Open Terminal Here"
+      "o T" #'+vterm/here)
 
 ;; Git
 (defun +lazygit ()
