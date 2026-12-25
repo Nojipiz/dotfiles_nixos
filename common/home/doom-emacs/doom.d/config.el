@@ -42,8 +42,12 @@
 (map! "C-j" #'evil-window-down)
 (map! "C-k" #'evil-window-up)
 
+;; Workspaces
+(map! :n "M-n" #'+workspace/new)
+
 ;; Terminal
 (setq vterm-shell (or (executable-find "fish") shell-file-name))
+(map! :n "C-t" #'+vterm/toggle)
 (map! :leader
       :desc "Toggle Terminal"
       "o t" #'+vterm/toggle
