@@ -37,6 +37,12 @@
 
     # Handy
     handy.url = "github:cjpais/Handy";
+
+    # Doom Emacs
+    nix-doom-emacs-unstraightened = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{
@@ -73,6 +79,7 @@
         };
         WSL = import ./host/any-windows/default.nix {
           inherit
+            inputs
             nixpkgs
             system
             home-manager
@@ -84,7 +91,7 @@
       # Configurations for darwin (MacOS) Nix package manager.
       darwinConfigurations = {
         Davids-MacBook-Pro = import ./host/any-silicon/default.nix {
-          inherit nix-darwin home-manager;
+          inherit inputs nix-darwin home-manager;
         };
       };
 
@@ -105,6 +112,7 @@
             config.allowUnfree = true;
           };
           modules = [ (import ./arch/nixos/home/desktop-niri/default.nix) ];
+          extraSpecialArgs = { inherit inputs niri-flake; };
         };
       };
     };

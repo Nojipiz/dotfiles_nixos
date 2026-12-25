@@ -1,4 +1,4 @@
-{ nix-darwin, home-manager, ... }:
+{ inputs, nix-darwin, home-manager, ... }:
 
 nix-darwin.lib.darwinSystem {
   system = "aarch64-darwin";
@@ -15,6 +15,7 @@ nix-darwin.lib.darwinSystem {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users.nojipiz = ../../arch/darwin/home/default.nix;
+      home-manager.extraSpecialArgs = { inherit inputs; };
     }
   ];
 }

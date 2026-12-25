@@ -1,5 +1,6 @@
 {
   imports = [
+    ./doom-emacs
     ./jetbrains
     ./llm
     ./terminal

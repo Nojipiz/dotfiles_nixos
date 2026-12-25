@@ -45,7 +45,7 @@ nixpkgs.lib.nixosSystem {
         useUserPackages = true;
         useGlobalPkgs = true;
         users.nojipiz = import ../../arch/nixos/home/desktop-niri/default.nix;
-        extraSpecialArgs = { inherit niri-flake; inherit (inputs) handy; };
+        extraSpecialArgs = { inherit niri-flake inputs; inherit (inputs) handy; };
       };
     }
   ];

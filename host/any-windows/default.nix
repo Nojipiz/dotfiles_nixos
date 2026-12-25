@@ -1,4 +1,5 @@
 {
+  inputs,
   nixpkgs,
   system,
   home-manager,
@@ -20,6 +21,7 @@ nixpkgs.lib.nixosSystem {
         useUserPackages = true;
         useGlobalPkgs = true;
         users.nojipiz = ../../arch/wsl/home/default.nix;
+        extraSpecialArgs = { inherit inputs; };
       };
     }
   ];
