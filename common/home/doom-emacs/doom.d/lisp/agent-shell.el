@@ -2,3 +2,5 @@
 
 (require 'acp)
 (require 'agent-shell)
+
+(setq agent-shell-preferred-agent-config 'opencode)

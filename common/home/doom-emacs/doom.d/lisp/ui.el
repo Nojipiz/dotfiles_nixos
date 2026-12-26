@@ -5,7 +5,15 @@
 (setq doom-theme 'doom-one)
 
 ;; Modeline
-(setq doom-modeline-workspace-name t)
+(setq doom-modeline-workspace-name t
+      doom-modeline-height 20)
+(custom-set-faces!
+  '(mode-line :height 120)
+  '(mode-line-active :height 120)
+  '(mode-line-inactive :height 120)
+  '(solaire-mode-line-face :height 120)
+  '(solaire-mode-line-active-face :height 120)
+  '(solaire-mode-line-inactive-face :height 120))
 
 ;; Dashboard: open project exactly like the SPC p p keybinding
 (defun +open-project-from-dashboard (&rest _)
