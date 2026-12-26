@@ -1,6 +1,6 @@
 ;;; terminal.el -*- lexical-binding: t; -*-
 
-;; Terminal
+;; Vterm
 (setq vterm-shell (or (executable-find "fish") shell-file-name))
 
 (defun +new-vterm ()

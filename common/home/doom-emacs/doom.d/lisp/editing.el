@@ -1,8 +1,6 @@
 ;;; editing.el -*- lexical-binding: t; -*-
 
-;; Making Doing Emacs Faster
-(setq gc-cons-threshold 800000000)
-(setq read-process-output-max (* 4096 1024))
+;; Company
 (setq company-minimum-prefix-length 1
       company-idle-delay 0.0)
 
@@ -14,6 +12,8 @@
 
 ;; Evil escape
 (setq-default evil-escape-key-sequence "ii")
+(setq evil-escape-excluded-major-modes
+      (delq 'vterm-mode evil-escape-excluded-major-modes))
 
 ;; Window movement
 (map! "C-h" #'evil-window-left)
@@ -24,7 +24,9 @@
 ;; Buffer manipulation
 (map! :leader
       :desc "Save File"
-      "w" #'save-buffer)
+      "w" #'save-buffer
+      :desc "Comment Line"
+      "/" #'comment-line)
 
 (defun +close-buffer-window-local ()
   "Close the current buffer in the selected window only.
@@ -67,19 +69,3 @@ buffer instead of killing the shared buffer."
 (map! :leader
       :desc "Close Window"
       "q" #'+close-window-only)
-
-;; LSP
-(map! :leader
-      (:prefix ("l" . "Lsp Actions")
-       :desc "Code action"
-       "a" #'lsp-execute-code-action
-       :desc "Get documentation"
-       "d" #'+lookup/documentation
-       :desc "List errors"
-       "q" #'consult-lsp-diagnostics
-       :desc "Rename"
-       "r" #'lsp-rename))
-
-(map! :leader
-      :desc "Comment Line"
-      "/" #'comment-line)
