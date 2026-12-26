@@ -11,3 +11,4 @@
 (load! "lisp/workspaces")
 (load! "lisp/terminal")
 (load! "lisp/search")
+(load! "lisp/agent-shell")

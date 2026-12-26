@@ -3,6 +3,17 @@
 ;; Workspace name in modeline
 (setq doom-modeline-workspace-name t)
 
+;; Dashboard: open project exactly like the SPC p p keybinding
+(defun +open-project-from-dashboard (&rest _)
+  "Run `projectile-switch-project' with no prefix argument."
+  (interactive)
+  (let ((current-prefix-arg nil))
+    (call-interactively #'projectile-switch-project)))
+
+(when-let* ((section (assoc "Open project" +dashboard-menu-sections)))
+  (setcdr section
+          (plist-put (cdr section) :action #'+open-project-from-dashboard)))
+
 ;; NeoTree: reveal current file when opening
 (defun +neotree-toggle-find-current-file ()
   "Toggle NeoTree, revealing the current file when opening it."
@@ -61,7 +72,6 @@
                                +doom-dashboard-mode
                                neotree-mode
                                term-mode
-                               vterm-mode
                                eshell-mode))
 (global-tab-line-mode 1)
 (map! :n "H" #'tab-line-switch-to-prev-tab

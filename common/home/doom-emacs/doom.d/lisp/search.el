@@ -1,6 +1,9 @@
 ;;; search.el -*- lexical-binding: t; -*-
 
-;; Search files within the current project
 (map! :leader
       :desc "Find file in project"
-      "s f" #'projectile-find-file)
+      "s f" #'projectile-find-file
+      :desc "Search project"
+      "s t" #'+default/search-project
+      :desc "Switch project"
+      "s p" #'projectile-switch-project)

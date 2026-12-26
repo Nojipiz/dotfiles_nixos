@@ -2,12 +2,34 @@
 
 ;; Terminal
 (setq vterm-shell (or (executable-find "fish") shell-file-name))
-(map! :n "C-t" #'+vterm/toggle)
+
+(defun +new-vterm ()
+  "Open a new vterm session in a new buffer in the current window."
+  (interactive)
+  (require 'vterm)
+  (let ((buffer (generate-new-buffer vterm-buffer-name)))
+    (switch-to-buffer buffer)
+    (vterm-mode)
+    buffer))
+
+(map! :n "C-t" #'+new-vterm)
 (map! :leader
       :desc "Toggle Terminal"
       "o t" #'+vterm/toggle
       :desc "Open Terminal Here"
       "o T" #'+vterm/here)
+
+(after! vterm
+  (evil-define-key* '(insert normal) vterm-mode-map
+    (kbd "C-h") #'evil-window-left
+    (kbd "C-j") #'evil-window-down
+    (kbd "C-k") #'evil-window-up
+    (kbd "C-l") #'evil-window-right
+    (kbd "C-t") #'+new-vterm
+    (kbd "H") #'tab-line-switch-to-prev-tab
+    (kbd "S-h") #'tab-line-switch-to-prev-tab
+    (kbd "L") #'tab-line-switch-to-next-tab
+    (kbd "S-l") #'tab-line-switch-to-next-tab))
 
 ;; Lazygit
 (defun +lazygit ()
