@@ -15,3 +15,10 @@
       :n "S-h" #'tab-line-switch-to-prev-tab
       :n "L" #'tab-line-switch-to-next-tab
       :n "S-l" #'tab-line-switch-to-next-tab)
+
+(after! magit
+  (map! :map magit-mode-map
+        :n "H" #'tab-line-switch-to-prev-tab
+        :n "S-h" #'tab-line-switch-to-prev-tab
+        :n "L" #'tab-line-switch-to-next-tab
+        :n "S-l" #'tab-line-switch-to-next-tab))

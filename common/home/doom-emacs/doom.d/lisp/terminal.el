@@ -25,6 +25,8 @@
     (kbd "C-j") #'evil-window-down
     (kbd "C-k") #'evil-window-up
     (kbd "C-l") #'evil-window-right
+    (kbd "M-h") #'+workspace/switch-left
+    (kbd "M-l") #'+workspace/switch-right
     (kbd "C-t") #'+new-vterm
     (kbd "H") #'tab-line-switch-to-prev-tab
     (kbd "S-h") #'tab-line-switch-to-prev-tab
