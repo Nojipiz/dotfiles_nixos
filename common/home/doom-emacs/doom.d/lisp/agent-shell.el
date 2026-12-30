@@ -6,6 +6,20 @@
 (setq agent-shell-preferred-agent-config 'opencode
       agent-shell-permission-responder-function #'agent-shell-permission-allow-always)
 
+(defun +agent-shell--workspace-buffers (buffers)
+  "Keep only BUFFERS that belong to the current workspace.
+Unassigned buffers are kept, so freshly created shells remain visible
+until Doom registers them in the active workspace."
+  (if (and (bound-and-true-p persp-mode)
+           (fboundp 'persp--buffer-in-persps))
+      (seq-filter (lambda (buffer)
+                    (or (null (persp--buffer-in-persps buffer))
+                        (persp-contain-buffer-p buffer (get-current-persp))))
+                  buffers)
+    buffers))
+
+(advice-add #'agent-shell-buffers :filter-return #'+agent-shell--workspace-buffers)
+
 (defun +agent-shell-space-or-leader ()
   "Insert a space, or start the Doom leader on read-only text."
   (interactive)

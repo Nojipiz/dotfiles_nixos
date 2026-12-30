@@ -42,6 +42,13 @@
   (+neotree--open-file-in-split full-path 'below))
 
 (after! neotree
+  (custom-set-faces!
+    '(neo-root-dir-face :height 1.0)
+    '(neo-dir-link-face :height 1.0)
+    '(neo-file-link-face :height 1.0)
+    '(neo-expand-btn-face :height 1.0)
+    '(neo-banner-face :height 1.0)
+    '(neo-header-face :height 1.0))
   (map! :map neotree-mode-map
         :n "v" (neotree-make-executor
                 :file-fn #'+neotree-open-file-vertical-split)
