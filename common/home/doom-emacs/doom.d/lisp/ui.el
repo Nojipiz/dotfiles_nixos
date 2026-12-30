@@ -1,7 +1,7 @@
 ;;; ui.el -*- lexical-binding: t; -*-
 
 ;; Theme
-(setq doom-font (font-spec :family "JetBrains Mono" :size 12 :weight 'regular))
+(setq doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 12 :weight 'regular))
 (setq doom-theme 'doom-one)
 
 ;; Modeline

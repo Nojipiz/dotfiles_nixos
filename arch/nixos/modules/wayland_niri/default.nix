@@ -32,6 +32,7 @@
     fira-code-symbols
     nerd-fonts.roboto-mono
     nerd-fonts.fira-code
+    nerd-fonts.jetbrains-mono
     jetbrains-mono
   ];
 }
