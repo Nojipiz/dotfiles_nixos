@@ -10,6 +10,7 @@
 
 (load! "lisp/ui")
 (load! "lisp/editing")
+(load! "lisp/git")
 (load! "lisp/neotree")
 (load! "lisp/tabs")
 (load! "lisp/workspaces")

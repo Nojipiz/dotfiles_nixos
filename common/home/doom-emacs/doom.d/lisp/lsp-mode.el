@@ -1,47 +1,49 @@
 ;;; lsp-mode.el -*- lexical-binding: t; -*-
 
-;; LSP file watchers: only watch directories containing git-tracked files, so
-;; untracked build output and dependencies don't trigger the large-repository
-;; warning or waste inotify watches.
-(defun +lsp--git-tracked-directories (dir ignored-directories)
-  "Return (t . DIRECTORIES) when DIR is in a git repository, nil otherwise.
-DIRECTORIES are DIR and the subdirectories containing git-tracked files,
-excluding paths matching IGNORED-DIRECTORIES."
-  (let ((dir (expand-file-name dir)))
-    (unless (or (file-remote-p dir)
-                (not (file-directory-p dir)))
-      (with-temp-buffer
-        (when (eq 0 (call-process "git" nil t nil "-C" dir "ls-files" "-z"))
-          (let ((root (directory-file-name dir))
-                (files (split-string (buffer-string) "\0" t))
-                (dirs (make-hash-table :test 'equal)))
-            (when files
-              (puthash root t dirs))
-            (dolist (file files)
-              (let ((relative (file-name-directory file)))
-                (while relative
-                  (let ((full (directory-file-name
-                               (expand-file-name relative dir))))
-                    (when (and (not (string= full root))
-                               (file-directory-p full)
-                               (not (seq-some (lambda (regexp)
-                                                (string-match-p regexp full))
-                                              ignored-directories)))
-                      (puthash full t dirs)))
-                  (setq relative (file-name-directory
-                                  (directory-file-name relative))))))
-            (let (result)
-              (maphash (lambda (key _) (push key result)) dirs)
-              (cons t result))))))))
+(defun +lsp--ignored-directory-p (directory ignored-directories)
+  "Return non-nil when DIRECTORY matches any regexp in IGNORED-DIRECTORIES."
+  (seq-some (lambda (regexp)
+              (string-match-p regexp directory))
+            ignored-directories))
+
+(defun +lsp--tracked-directories (directory ignored-directories)
+  "Return (t . DIRECTORIES) of git-tracked directories under DIRECTORY.
+DIRECTORIES includes DIRECTORY and its tracked subdirectories, excluding
+directories matching IGNORED-DIRECTORIES.  Return nil when DIRECTORY is not
+inside a git repository."
+  (let* ((directory (expand-file-name directory))
+         (workspace-directory (directory-file-name directory))
+         (tracked-paths (and (not (file-remote-p directory))
+                             (file-directory-p directory)
+                             (+git-tracked-paths directory))))
+    (when tracked-paths
+      (let* ((files (car tracked-paths))
+             (relative-directories (cdr tracked-paths))
+             (absolute-directories
+              (mapcar (lambda (relative-directory)
+                        (directory-file-name
+                         (expand-file-name relative-directory directory)))
+                      relative-directories))
+             (watchable-directories
+              (seq-filter
+               (lambda (absolute-directory)
+                 (and (file-directory-p absolute-directory)
+                      (not (+lsp--ignored-directory-p
+                            absolute-directory ignored-directories))))
+               absolute-directories)))
+        (cons t
+              (when (> (hash-table-count files) 0)
+                (cons workspace-directory watchable-directories)))))))
 
 (defun +lsp--watch-git-tracked-directories
-    (fn dir ignored-directories &optional visited)
+    (original-function directory ignored-directories &optional visited)
   "Restrict `lsp--all-watchable-directories' to git-tracked directories."
-  (if (null visited)
-      (if-let* ((tracked (+lsp--git-tracked-directories dir ignored-directories)))
-          (cdr tracked)
-        (funcall fn dir ignored-directories visited))
-    (funcall fn dir ignored-directories visited)))
+  (let ((git-tracked-directories
+         (and (null visited)
+              (+lsp--tracked-directories directory ignored-directories))))
+    (if git-tracked-directories
+        (cdr git-tracked-directories)
+      (funcall original-function directory ignored-directories visited))))
 
 (after! lsp-mode
   (advice-add #'lsp--all-watchable-directories
