@@ -27,7 +27,8 @@
     (kbd "C-l") #'evil-window-right
     (kbd "M-h") #'+workspace/switch-left
     (kbd "M-l") #'+workspace/switch-right
-    (kbd "C-t") #'+new-vterm
+    (kbd "C-t") #'+new-vterm)
+  (evil-define-key* 'normal vterm-mode-map
     (kbd "H") #'tab-line-switch-to-prev-tab
     (kbd "S-h") #'tab-line-switch-to-prev-tab
     (kbd "L") #'tab-line-switch-to-next-tab

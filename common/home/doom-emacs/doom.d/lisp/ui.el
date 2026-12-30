@@ -1,19 +1,19 @@
 ;;; ui.el -*- lexical-binding: t; -*-
 
 ;; Theme
-(setq doom-font (font-spec :family "Fira Code" :size 15 :weight 'semi-light))
+(setq doom-font (font-spec :family "JetBrains Mono" :size 12 :weight 'regular))
 (setq doom-theme 'doom-one)
 
 ;; Modeline
 (setq doom-modeline-workspace-name t
       doom-modeline-height 20)
 (custom-set-faces!
-  '(mode-line :height 120)
-  '(mode-line-active :height 120)
-  '(mode-line-inactive :height 120)
-  '(solaire-mode-line-face :height 120)
-  '(solaire-mode-line-active-face :height 120)
-  '(solaire-mode-line-inactive-face :height 120))
+  '(mode-line :height 117)
+  '(mode-line-active :height 117)
+  '(mode-line-inactive :height 117)
+  '(solaire-mode-line-face :height 117)
+  '(solaire-mode-line-active-face :height 117)
+  '(solaire-mode-line-inactive-face :height 117))
 
 ;; Dashboard: open project exactly like the SPC p p keybinding
 (defun +open-project-from-dashboard (&rest _)
