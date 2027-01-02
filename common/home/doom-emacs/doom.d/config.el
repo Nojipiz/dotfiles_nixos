@@ -11,6 +11,7 @@
 (load! "lisp/ui")
 (load! "lisp/editing")
 (load! "lisp/git")
+(load! "lisp/magit-refresh")
 (load! "lisp/neotree")
 (load! "lisp/tabs")
 (load! "lisp/workspaces")
