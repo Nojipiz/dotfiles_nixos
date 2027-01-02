@@ -4,7 +4,8 @@
 (require 'agent-shell)
 
 (setq agent-shell-preferred-agent-config 'opencode
-      agent-shell-permission-responder-function #'agent-shell-permission-allow-always)
+      agent-shell-permission-responder-function #'agent-shell-permission-allow-always
+      agent-shell-session-restore-verbosity 'full)
 
 (defun +agent-shell--workspace-buffers (buffers)
   "Keep only BUFFERS that belong to the current workspace.
